@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>VITM · Virtual tour</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#161f26;color:white;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;overflow:hidden;--mint:#a3f6dc;--panel:#111a20df}
+#scene,#pins,#shade{position:fixed;inset:0}#scene{touch-action:none;cursor:grab}#scene:active{cursor:grabbing}#shade,#pins{pointer-events:none}#shade{background:linear-gradient(#04101799,transparent 21%,transparent 61%,#020911c9)}
+button,a{color:inherit;background:none;border:0;font:inherit;font-weight:550;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s;padding:0}button:hover,a:hover{color:var(--mint);background:#ffffff1c}button:focus-visible,a:focus-visible{outline:3px solid var(--mint)}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,footer{position:fixed;left:3%;right:3%;display:flex;justify-content:space-between;align-items:center;pointer-events:none}header>* ,footer>*{pointer-events:auto}header{top:26px}footer{bottom:32px;align-items:end}
+.brand,.row,nav{display:flex;align-items:center;gap:10px}.brand{font-size:24px;font-weight:750;letter-spacing:-1px}.brand svg{width:36px;height:36px;color:var(--mint);stroke-width:1.4}.brand span{font-size:14px;font-weight:450;letter-spacing:.2px;border-left:1px solid #fff7;padding-left:14px;margin-left:5px}
+.glass,nav,.disc,#zoom{background:var(--panel);border:1px solid #ffffff30;box-shadow:0 5px 20px #0002;backdrop-filter:blur(14px)}
+nav,#rail,#notice{position:fixed;left:50%;transform:translateX(-50%)}nav{gap:3px;padding:5px;border-radius:32px}nav button,#floor{padding:11px 18px;border-radius:25px;white-space:nowrap}nav .on{background:var(--mint);color:#0f2927}.disc,#zoom button{width:44px;height:44px;border-radius:50%}#zoom{position:fixed;right:3%;top:43%;border-radius:24px}#zoom button{display:flex}#zoom hr{border:0;border-top:1px solid #ffffff30;margin:0 9px}
+#title{margin:12px 0 2px;font-size:clamp(24px,2.4vw,40px);letter-spacing:-1.2px;font-weight:600}#floor{padding:9px 14px;font-size:13px}#floor svg:first-child{color:var(--mint)}#floor svg:last-child{width:15px}
+#floors{position:absolute;bottom:100%;margin-bottom:10px;border-radius:16px;padding:6px;width:200px}#floors button{display:flex;justify-content:space-between;width:100%;padding:13px;border-radius:10px}small{opacity:.72;font-weight:400}.selected{color:var(--mint)}
+#mapBox{border-radius:18px;padding:10px;cursor:zoom-in;position:relative}#mapBox svg{position:absolute;right:10px;top:10px;width:16px}#map{display:block;width:166px;height:146px}#mapBox.big{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);box-shadow:0 0 0 100vmax #07131b77;cursor:crosshair;z-index:4}#mapBox.big #map{width:min(80vw,74vh);height:min(80vw,74vh)}#closeMap{position:absolute;right:12px;top:10px}#mapBox:not(.big) #closeMap,.big>svg{display:none}
+.pin{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);width:49px;height:27px;border:2px solid white;border-radius:50%;background:#ffffff66;box-shadow:0 2px 6px #0005,inset 0 0 0 3px #0002;color:white}.pin:hover{background:var(--mint);color:#173830;scale:1.06}.pin svg{stroke-width:3;filter:drop-shadow(0 1px 2px #0006)}
+#notice{top:17%;border-radius:20px;padding:10px 18px;pointer-events:none}dialog{color:white;width:min(90vw,410px);border-radius:22px;padding:28px;line-height:1.6}dialog::backdrop{background:#03101a88}dialog button{float:right}dialog h2{margin-top:0}dialog a{color:var(--mint)}
+[hidden]{display:none!important}
+@media(max-width:1100px){#cards{width:calc(3 * var(--w) + 16px)}.brand span{display:none}#map{width:130px;height:120px}}
+@media(max-width:800px){header{top:15px}nav{top:78px}footer{bottom:126px}#rail{bottom:14px}#map{width:98px;height:92px}#zoom{top:36%}#title{max-width:54vw}#rail{--w:min(25vw,98px)}#notice{top:25%}.brand{font-size:20px}nav button{padding:9px 13px}.disc{width:40px;height:40px}}
+@media(max-height:550px){#rail,#mapBox:not(.big){display:none}footer{bottom:12px}nav{top:12px}.brand span{display:none}}
+
+
+.pin{width:54px;height:29px;background:#fff3;border:3px solid #fffffff0;box-shadow:0 1px 6px #0008,inset 0 0 6px #0006}
+.pin:hover{background:#ffffffaa;border-color:white}
+.clean footer,.clean nav,.clean #zoom,.clean .brand,.clean #guide,.clean #shade{display:none}
+.clean header{justify-content:flex-end}
+.clean #hide{color:var(--mint)}
+@media(max-width:540px){nav button{font-size:12px;gap:4px;padding:10px 8px}nav svg{width:15px}nav{gap:0}.brand span{display:none}}
+@media(max-height:550px) and (max-width:800px){nav{top:64px}}
+
+#directions,#steps,#spacing{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;border-radius:24px;padding:12px 18px;white-space:nowrap}
+#directions,#routeForm button[type=submit],#forward{color:#102d26;background:var(--mint);border-radius:24px;padding:13px 20px}
+#steps{display:flex;align-items:center;gap:16px;border-radius:22px;padding:8px 14px}
+#spacing{bottom:auto;top:94px;display:flex;align-items:center;gap:10px;font-size:12px}
+input{accent-color:var(--mint);width:108px}
+select{display:block;width:100%;margin:5px 0 14px;padding:12px;border-radius:10px;color:white;background:#26333b;border:1px solid #ffffff42;font:inherit}
+#routeForm button{float:none}#routeForm small{display:block;margin:12px 0}
+#steps button:disabled{opacity:.35;cursor:default}
+.pin.target{background:#36ffbb;border-color:white;box-shadow:0 0 0 6px #36ffbb44}
+.clean #spacing,.clean #directions,.clean #steps{visibility:hidden}
+@media(max-width:1000px){body.routing footer{bottom:100px}.brand span{display:none}}
+@media(max-width:800px){#spacing{top:134px}footer{bottom:92px}#steps{gap:8px;font-size:12px}#forward{padding:10px}#notice{top:32%}}
+#launch{display:flex;align-items:center;gap:4px;position:fixed;bottom:23px;left:50%;transform:translateX(-50%);border-radius:32px;padding:6px}
+#launch #directions,#steps #forward{position:static;transform:none;background:transparent;color:white;padding:10px 14px;border:none;box-shadow:none}
+#play,#tour{padding:12px 19px;background:var(--mint);border-radius:24px;color:#102d26;white-space:nowrap}
+.clean #launch{visibility:hidden}
+#spacing{top:91px;padding:7px 15px}
+@media(min-width:801px){#spacing{top:26px;left:auto;right:3%;transform:none;top:90px}}
+@media(max-width:800px){#spacing{top:134px}#steps{padding:6px;gap:6px}#steps #forward,#play{padding:9px 7px}}
+.cinema #pins,.cinema footer,.cinema #zoom,.cinema header{visibility:hidden}.cinema #steps{opacity:.76}.cinema #steps:hover{opacity:1}#photo{position:fixed;left:3%;top:94px;padding:10px 15px;border-radius:25px}.clean #photo{visibility:hidden}@media(max-width:800px){#photo{top:177px;left:50%;transform:translateX(-50%)}}</style>
+<canvas id="scene"></canvas><div id="shade"></div><div id="pins"></div>
+<header><div class="brand"><i data-i="logo"></i>VITM<span>Virtual tour</span></div>
+<nav><button id="walk" class="on"><i data-i="walk"></i>Walkthrough</button><button id="model"><i data-i="cube"></i>Dollhouse</button><button id="plan"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3ZM3 12h6m4 0h8M13 3v5m0 4v4"/></svg>Floor plan</button></nav>
+<div class="row"><button class="disc" id="hide" title="Toggle controls (H)"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="disc" title="Tour guide" id="guide"><i data-i="help"></i></button><button class="disc" title="Full screen" id="full"><i data-i="full"></i></button></div></header>
+<div id="zoom"><button id="plus" title="Zoom in"><i data-i="plus"></i></button><hr><button id="minus" title="Zoom out"><i data-i="minus"></i></button></div>
+<footer><div><div id="floors" class="glass" hidden></div><button id="floor" class="glass"><i data-i="layers"></i><span id="level"></span><i data-i="up"></i></button><h1 id="title"></h1></div>
+<div id="mapBox" tabindex="0" role="button" aria-label="Floor map" class="glass"><canvas id="map" width="1200" height="1200"></canvas><i data-i="expand"></i><button id="closeMap">Close ×</button></div></footer>
+<div class="glass" id="notice" hidden></div>
+<button class="glass" id="photo" hidden>View exterior photo</button><label id="spacing" class="glass" hidden>Exterior <input type="range" min="0" max="15" value="0" id="gap" aria-label="Extra floor spacing"> Separated</label>
+<div id="launch" class="glass"><button id="tour">▶ Play tour</button><button id="directions">Directions</button></div>
+<div id="steps" class="glass" hidden><button id="edit">Edit</button><button id="back" title="Previous step">‹ Back</button><span id="progress"></span><button id="play">▶ Play</button><button id="forward">Next ›</button><button id="end" title="Clear route">✕</button></div>
+<dialog class="glass" id="planner"><button id="cancel">Close ×</button><h2>Directions</h2><form id="routeForm"><label>From<select id="start"></select></label><label>To<select id="dest"></select></label><button type="button" id="swap">⇅ Swap ends</button><small>Virtual route only. Scan links are estimated and may cross barriers. Stair scans connect the floors.</small><button type="submit">Show route</button></form></dialog>
+<dialog class="glass" id="info"><button id="dismiss">Close ×</button><h2>Explore VITM</h2><p>Press H to hide the controls. Drag to look around. Select a white ring to move, or use W A S D to step between scans. Arrow keys turn the camera. Scroll or use + and − to zoom.</p><p>Choose Directions to plot a route between scans. Play follows your route automatically. Play tour travels from the entrance to Floor 5. Expand the map and select any dot to visit it.</p><p>Select Floor plan for a top-down view. Drag to pan and click a room to enter. In 3D, drag to orbit, right-drag to pan and click the model to enter the nearest panorama. Select Dollhouse again to reset.</p><p>Scan coverage varies. Links are estimated and may cross walls. The map is for virtual exploration only.</p><a id="downloadModel" href="#" download="VITM-Dense.glb">Download all five floors ↓</a></dialog>
+<script src="assets/three.min.js"></script><script src="assets/tour.js"></script><script src="viewer.js?v=11"></script>
+</html>
